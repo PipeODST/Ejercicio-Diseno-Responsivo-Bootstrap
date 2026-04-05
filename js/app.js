@@ -1,4 +1,4 @@
-
+//Actividad crear variables y operaciones con Javascript
 let nombre = "Felipe";
 let apellido = "Torres";
 let activo = true;
@@ -23,18 +23,17 @@ let frutasVerduras = ["Manzana","Platano","Naranja", "Papaya", "Brocoli", "Lechu
 
 console.log("En mi canasta hay:" + " " + frutasVerduras)
 
-//Button en el lado derecho
+//Button en el lado derecho responsivo
 
-const BTNTOP = document.getElementById("btn-scrolltop")
-if (BTNTOP){
+const btnscrollup = document.querySelector("#btn-top");
 
-BTNTOP.addEventListener("click",()=>{
-
-    window.scrollTo({top:30, behavior:"smooth"})});
-
-}
+btnscrollup.addEventListener("click", function () {
 
 
+window.scrollTo({
 
-
+top: 0,
+behavior: "smooth"
+    });
+});
 
