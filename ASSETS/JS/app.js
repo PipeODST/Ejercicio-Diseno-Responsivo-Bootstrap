@@ -1,9 +1,4 @@
 
-//Array para nombrar nuestra canasta
-let frutasVerduras = ["Manzana","Platano","Naranja", "Papaya", "Brocoli", "Lechuga", "Tomate"];
-
-console.log("En mi canasta hay:" + " " + frutasVerduras)
-
 //Button en el lado derecho responsivo
 const btnscrollup = document.querySelector("#btn-top");
 
@@ -63,5 +58,8 @@ console.log("Resultado de la multiplicación es:"+" " + operacion3)
 console.log("Resultado de la division es:"+" " + operacion4)
 
 
+let frutasVerduras = ["Manzana","Platano","Naranja", "Papaya", "Brocoli", "Lechuga", "Tomate"];
+
+console.log("En mi canasta hay:" + " " + frutasVerduras)
 alert("Hola mi nombre es:" + " " + nombre + " " +  apellido )
 */

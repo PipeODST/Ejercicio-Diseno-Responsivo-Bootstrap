@@ -1,10 +1,19 @@
-/* =====================
-   RESET
-   ===================== */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+
+
+
+
+/* =====================
+   VARIABLES
+   ===================== */
+:root {
+  --altura-navbar: 70px;
 }
 
 /* =====================
@@ -15,16 +24,82 @@ body {
   background-color: #232323;
   font-family: Arial, Helvetica, sans-serif;
   text-align: justify;
+  padding-top: var(--altura-navbar);
+  
+}
+
+#inicio, #lenguajes, #libros {
+  scroll-margin-top: var(--altura-navbar);
 }
 
 /* =====================
-   CONTENEDOR PRINCIPAL
+   NAVBAR
+   ===================== */
+.navbar {
+  display: flex;
+  position: fixed;
+  background-color: #232323 !important;
+  border-bottom: 1px solid #444;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  height: var(--altura-navbar);
+  
+  
+  
+  }
+
+.navbar-brand {
+  color: white !important;
+  font-family: 'Roboto';
+  font-size: 30px;
+  
+}
+
+.logo-navbar {
+  width: 40px;
+  height: 40px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+
+.nav-link {
+  font-size: 20px;
+  color: white;
+}
+
+.nav-link:hover {
+  color: turquoise;
+}
+
+.navbar-toggler {
+  border-color: turquoise;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-collapse {
+  background-color: #232323;
+  padding-left: 20px;
+  
+  
+}
+
+/* =====================
+   CONTENIDO
    ===================== */
 .ContainerContenido {
   border: 2px solid white;
   border-radius: 30px;
   padding: 15px;
   max-width: 1200px;
+  width: 100%;
   margin: 20px auto;
   
 }
@@ -38,18 +113,16 @@ h1, h2 {
 }
 
 h1 {
-  font-size: 3rem;
+  font-size: 1.8rem;
 }
 
 h2 {
-  font-size: 2rem;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  font-size: 1.3rem;
+  margin: 20px 0;
 }
 
 p {
-  margin: 30px;
-
+  margin: 15px;
 }
 
 /* =====================
@@ -57,124 +130,213 @@ p {
    ===================== */
 img {
   display: block;
-  max-width: 800px;
+  width: 100%;
+  max-width: 100%;
   margin: auto;
   border-radius: 30px;
 }
 
 /* =====================
-   LISTA
+   LISTAS
    ===================== */
-ol {
-  column-count: 2;
-  margin-left: 60px;
-  font-size: 1.2em;
-  padding: 5px;
+.ContainerContenido ol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap:30px;
+  font-size: 1em;
 }
 
-li {
+.ContainerContenido li {
   break-inside: avoid;
   font-size: 0.9em;
-  margin-top: 20px;
-  margin-right: 60px;
-  
-  
 }
 
-::marker {
+.ContainerContenido li::marker {
   content: counters(list-item, '') ': ';
-  font-weight: 700;
+  font-weight: 300;
   font-size: 2em;
   color: turquoise;
 }
 
-li span {
+.ContainerContenido li span {
   display: block;
 }
 
-li span:first-child {
+.ContainerContenido li span:first-child {
   font-size: 1.5em;
   color: turquoise;
 }
 
-li span:last-child {
+.ContainerContenido li span:last-child {
   font-style: italic;
-  margin-right: 50px;
+  margin: 0;
+}
+
+/* =====================
+   LIBROS
+   ===================== */
+.contenedor-libros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+}
+
+.libro {
+  display: flex;
+  flex-direction: column;
+  border-radius: 30px;
+  background: #2e2e2e;
+  border: 1px solid #3a3a3a;
+  flex: 1 1 100%;
+  max-width: 280px;
+  min-height: 320px;
+  transition: transform 0.2s;
+}
+
+.libro:hover {
+  transform: translateY(-4px);
+  z-index: 1;
+}
+
+.libro-portada {
+  width: 100%;
+  max-width: 250px;
+  height: 100px;
+  object-fit: cover;
+  margin: 20px auto 5px;
+  border-radius: 20px;
+}
+
+.libro-contenido {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 15px 15px;
+  flex: 1;
+}
+
+.libro-titulo {
+  font-size: 15px;
+  margin: 5px 0 0 15px;
+}
+
+.libro-autor {
+  font-size: 1rem;
+  color: #888;
+  
+}
+
+.libro-texto {
+  font-size: 0.8em;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.etiquetas {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.etiqueta {
+  font-size: 0.9rem;
+  padding: 5px 20px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+}
+
+.etiqueta.principiante { background: #1a3d2b; color: #6fcf97; }
+.etiqueta.intermedio   { background: #1a3a5c; color: #7ab8f5; }
+.etiqueta.avanzado     { background: #3d2e1a; color: #f2c063; }
+.etiqueta.javascript   { background: #3a3a1a; color: #f0e060; }
+.etiqueta.general      { background: #2e1a3a; color: #d98cf0; }
+
+.libro.oculta {
+  display: none;
 }
 
 /* =====================
    FOOTER
    ===================== */
 footer p {
-  text-align: end;
-  margin: 30px;
+  margin: 15px;
   font-size: 0.9em;
   color: #aaaaaa;
+  text-align: center;
 }
 
 /* =====================
    BOTÓN SCROLL
    ===================== */
-  #btn-top {
-    display: none; 
-    position: fixed;
-    right: 20px;
-    bottom: 10px;
-    width: 55px;
-    height: 55px;
-    border-radius: 100%;
-    border: none;
-    background: skyblue;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
-    color: #ffffff;
-    cursor: pointer;
-    font-size: 2em;
-    transition: all 0.3s ease;
-  }
+#btn-top {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 10px;
+  width: 55px;
+  height: 55px;
+  border-radius: 100%;
+  border: none;
+  background: skyblue;
+  color: #ffffff;
+  font-size: 2em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1100;
+}
 
-  #btn-top:hover {
+#btn-top:hover {
   background: deepskyblue;
   transform: scale(1.2);
-
 }
+
 /* =====================
-   RESPONSIVE
+   MEDIA QUERIES
    ===================== */
+@media (min-width: 576px) {
 
-@media (max-width: 900px ) {
+  img { max-width: 800px; }
 
-  #btn-top {
 
-    width: 40px;
-    height: 40px;
-    font-size: 1.5em;
-
+  .libro {
+    flex: 1 1 calc(50% - 1rem);
   }
-
-  h1, h2 {
-    font-size: 1.5em;
-  }
-
-  p {
-    font-size: 1.2em;
-  }
-
-  img {
-    max-width: 80%;
-    height: auto;
-    display: block;
-    margin-bottom: 10px;
-  }
-
-  ol {
-    column-count: 1;
-  }
-
- li {
-  margin-right: 0;
 }
 
-li span {
-  margin: 0;
+@media (min-width: 1024px) {
+
+
+  .ContainerContenido ol {
+  grid-template-columns: repeat(2, 1fr);
+  gap:20px;
+
+  }
+
+
+  .libro-portada {
+  height: 200px;
+  object-fit: cover;
+  }
+  .nav-link{
+    margin: 0 30px 0 50px;
+    font-size: 1.4em;
+  }
+
+
+  h1 {
+  font-size: 3rem;
 }
+
+h2 {
+  font-size: 2rem;
+}
+
+p {
+  font-size: 1.2em;
+
+}
+
 }
